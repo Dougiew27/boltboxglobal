@@ -1,0 +1,1 @@
+This folder is reserved for a simple CMS interface where you can add or delete products by editing products.json.

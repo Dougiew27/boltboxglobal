@@ -1,0 +1,31 @@
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "catalog"
+    label: "Products"
+    files:
+      - name: "products"
+        label: "Products List"
+        file: "data/products.json"
+        description: "Add, edit, and delete products. Saving publishes and redeploys automatically."
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text", required: false}
+              - {label: "Price (text)", name: "price", widget: "string", required: false}
+              - {label: "Tags (search helpers)", name: "tags", widget: "string", required: false}
+              - {label: "Image", name: "image", widget: "image", required: false}
+              - {label: "Amazon URL (full product link)", name: "amazon_url", widget: "string"}
+              - {label: "ASIN (optional)", name: "asin", widget: "string", required: false, hint: "If provided, amazon_url can be built as https://www.amazon.com/dp/ASIN"}
